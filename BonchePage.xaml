@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenAppsMoviles_HernandezAngelo.BonchePage"
+             Title="Registro de Bonche">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label
+                Text="GESTIÓN DE BONCHE"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label x:Name="CajaInfoLabel" FontAttributes="Bold" HorizontalOptions="Center" />
+
+            <Label Text="Variedad" />
+            <Picker
+                x:Name="VariedadPicker"
+                ItemDisplayBinding="{Binding DescripcionRango}"
+                SelectedIndexChanged="VariedadPicker_SelectedIndexChanged" />
+            <Label x:Name="RangoVariedadLabel" FontSize="12" />
+
+            <Label Text="Bloque" />
+            <Entry x:Name="BloqueEntry" />
+
+            <Label Text="Cosechador" />
+            <Entry x:Name="CosechadorEntry" />
+
+            <Label Text="Longitud (cm)" />
+            <Entry x:Name="LongitudEntry" Keyboard="Numeric" TextChanged="LongitudEntry_TextChanged" />
+
+            <Label Text="Tallos (calculado automáticamente)" />
+            <Entry x:Name="TallosEntry" IsReadOnly="True" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Label Text="Rechazado" VerticalOptions="Center" />
+                <Switch x:Name="RechazadoSwitch" Toggled="RechazadoSwitch_Toggled" />
+            </HorizontalStackLayout>
+
+            <Label Text="Causa de Rechazo" />
+            <Entry x:Name="CausaRechazoEntry" IsEnabled="False" />
+
+            <Button x:Name="cmdGuardar" Text="Guardar Bonche" Clicked="cmdGuardar_Clicked" HorizontalOptions="Fill" />
+            <Button x:Name="cmdEliminar" Text="Eliminar Bonche" Clicked="cmdEliminar_Clicked" HorizontalOptions="Fill" />
+            <Button x:Name="cmdVolver" Text="Volver a la Caja" Clicked="cmdVolver_Clicked" HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

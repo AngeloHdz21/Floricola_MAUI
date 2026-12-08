@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenAppsMoviles_HernandezAngelo.CajasPage"
+             Title="Postcosecha - Cajas">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label
+                Text="EMPAQUE DE ROSAS - CAJAS (MAESTRO)"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label Text="Cliente" />
+            <Entry x:Name="ClienteEntry" />
+
+            <Label Text="Tipo de Caja (QB / HB)" />
+            <Picker x:Name="TipoCajaPicker" />
+
+            <Label Text="Código de Etiqueta" />
+            <Entry x:Name="CodigoEtiquetaEntry" />
+
+            <Button x:Name="cmdCrear" Text="Crear Caja" Clicked="cmdCrear_Clicked" HorizontalOptions="Fill" />
+            <Button x:Name="cmdBuscar" Text="Buscar / Ver Todas" Clicked="cmdBuscar_Clicked" HorizontalOptions="Fill" />
+            <Button x:Name="cmdLimpiar" Text="Limpiar Campos" Clicked="cmdLimpiar_Clicked" HorizontalOptions="Fill" />
+
+            <Label
+                Text="Lista de Cajas (toque una para ver su detalle)"
+                FontAttributes="Bold"
+                Margin="0,10,0,0" />
+
+            <CollectionView
+                x:Name="CajasCollectionView"
+                SelectionMode="Single"
+                HeightRequest="240"
+                SelectionChanged="CajasCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeThickness="1" Padding="10" Margin="0,4">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding CodigoEtiqueta, StringFormat='Etiqueta: {0}'}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding Cliente, StringFormat='Cliente: {0}'}" FontSize="13" />
+                                <Label Text="{Binding TipoCaja, StringFormat='Tipo: {0}'}" FontSize="13" />
+                                <Label Text="{Binding Estado, StringFormat='Estado: {0}'}" FontAttributes="Bold" FontSize="13" />
+                                <Label Text="{Binding FechaCierre, StringFormat='Cierre: {0}'}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdReporteRechazos" Text="Ver Reporte de Rechazos" Clicked="cmdReporteRechazos_Clicked" HorizontalOptions="Fill" />
+            <Button x:Name="cmdVariedades" Text="Catálogo de Variedades" Clicked="cmdVariedades_Clicked" HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

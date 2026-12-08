@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenAppsMoviles_HernandezAngelo.VariedadesPage"
+             Title="Catálogo de Variedades">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label
+                Text="CATÁLOGO DE VARIEDADES"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" IsReadOnly="True" Keyboard="Numeric" />
+
+            <Label Text="Nombre" />
+            <Entry x:Name="NombreEntry" />
+
+            <Label Text="Color" />
+            <Entry x:Name="ColorEntry" />
+
+            <Label Text="Longitud Mínima (cm)" />
+            <Entry x:Name="MinEntry" Keyboard="Numeric" />
+
+            <Label Text="Longitud Máxima (cm)" />
+            <Entry x:Name="MaxEntry" Keyboard="Numeric" />
+
+            <Button x:Name="cmdCrear" Text="Crear Variedad" Clicked="cmdCrear_Clicked" HorizontalOptions="Fill" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Variedad" Clicked="cmdActualizar_Clicked" HorizontalOptions="Fill" />
+            <Button x:Name="cmdLimpiar" Text="Limpiar Campos" Clicked="cmdLimpiar_Clicked" HorizontalOptions="Fill" />
+
+            <Label Text="Variedades Registradas" FontAttributes="Bold" Margin="0,10,0,0" />
+
+            <CollectionView
+                x:Name="VariedadesCollectionView"
+                SelectionMode="Single"
+                HeightRequest="240"
+                SelectionChanged="VariedadesCollectionView_SelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeThickness="1" Padding="10" Margin="0,4">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Nombre}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding Color, StringFormat='Color: {0}'}" FontSize="13" />
+                                <Label Text="{Binding DescripcionRango}" FontSize="12" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdVolver" Text="Volver a Cajas" Clicked="cmdVolver_Clicked" HorizontalOptions="Fill" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

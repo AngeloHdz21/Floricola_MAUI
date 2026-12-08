@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ExamenAppsMoviles_HernandezAngelo.ReporteRechazosPage"
+             Title="Reporte de Rechazos">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="20" RowSpacing="12">
+        <VerticalStackLayout Grid.Row="0" Spacing="12">
+            <Label
+                Text="REPORTE DE BONCHES RECHAZADOS"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Border StrokeThickness="1" Padding="12">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="TotalRechazadosLabel" FontAttributes="Bold" FontSize="15" />
+                    <Label x:Name="TotalTallosRechazadosLabel" FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" x:Name="RechazosCollectionView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeThickness="1" Padding="10" Margin="0,4">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8" />
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding CodigoEtiqueta, StringFormat='Caja: {0}'}" FontAttributes="Bold" FontSize="15" />
+                            <Label Text="{Binding Cliente, StringFormat='Cliente: {0}'}" FontSize="13" />
+                            <Label Text="{Binding VariedadNombre, StringFormat='Variedad: {0}'}" FontSize="13" />
+                            <Label Text="{Binding Bloque, StringFormat='Bloque: {0}'}" FontSize="13" />
+                            <Label Text="{Binding Cosechador, StringFormat='Cosechador: {0}'}" FontSize="13" />
+                            <Label Text="{Binding LongitudCm, StringFormat='Longitud: {0} cm'}" FontSize="13" />
+                            <Label Text="{Binding Tallos, StringFormat='Tallos: {0}'}" FontSize="13" />
+                            <Label Text="{Binding CausaRechazo, StringFormat='Causa: {0}'}" FontAttributes="Bold" FontSize="13" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" x:Name="cmdVolver" Text="Volver" Clicked="cmdVolver_Clicked" HorizontalOptions="Fill" />
+    </Grid>
+</ContentPage>
